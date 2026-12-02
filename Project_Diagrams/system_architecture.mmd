@@ -1,0 +1,7 @@
+flowchart LR
+    U[Admin / Agent Browser] --> N[Next.js App Router]
+    N --> W[WhatsApp Cloud API]
+    W --> C[WhatsApp Users]
+    C --> W
+    N --> D[(Supabase Postgres / Auth / Storage)]
+    N --> E[AI Providers / FX Rates / Meta Billing]

@@ -15,7 +15,7 @@
     "createAccount": "Create account"
   },
   "Sidebar": {
-    "title": "CRM Template for WhatsApp",
+    "title": "CRM for WhatsApp",
     "primaryNav": "Primary",
     "dashboard": "Dashboard",
     "inbox": "Inbox",
@@ -660,7 +660,7 @@
       "totalDeals": "Total Deals",
       "totalDealsTooltip": "Count of every deal in this pipeline that isn't marked as Lost. Won deals are still included.",
       "pipelineValue": "Pipeline Value",
-      "pipelineValueTooltip": "Sum of the dollar values of all deals in this pipeline, excluding deals marked as Lost.",
+      "pipelineValueTooltip": "Sum of the currency values of all deals in this pipeline, excluding deals marked as Lost.",
       "avgDealSize": "Avg Deal Size",
       "avgDealSizeTooltip": "Pipeline Value divided by Total Deals — the average value of a single non-lost deal.",
       "weightedValue": "Weighted Value",
@@ -1791,6 +1791,7 @@
       "security": "Login & security",
       "appearance": "Appearance",
       "whatsapp": "WhatsApp",
+      "payments": "Payments",
       "templates": "Templates",
       "quick-replies": "Quick replies",
       "fields": "Fields & tags",
@@ -1944,7 +1945,7 @@
     },
     "aiConfig": {
       "title": "Agent setup",
-      "description": "Bring your own OpenAI or Anthropic key. wacrm calls the provider directly with your key — no per-seat AI fees, and your data stays yours. This powers AI-drafted replies in the inbox, the auto-reply bot, and the Playground.",
+      "description": "Bring your own key from OpenAI, Anthropic, Google AI Studio, Groq or OpenRouter. wacrm calls the provider directly with your key — no per-seat AI fees, and your data stays yours. This powers AI drafts, auto-replies, the Playground and AI Testing.",
       "adminOnlyConfig": "Only admins and owners can change the AI configuration.",
       "loadFailed": "Failed to load AI configuration",
       "providerAndKey": "Provider & key",
@@ -1952,6 +1953,13 @@
       "provider": "Provider",
       "model": "Model",
       "apiKey": "API key",
+      "providerHints": {
+        "openai": "Get a key from your OpenAI dashboard → API keys.",
+        "anthropic": "Get a key from your Anthropic console → API keys.",
+        "google": "Free key: Google AI Studio → Get API key. The default gemini-3.5-flash-lite model has a free tier.",
+        "groq": "Free key: Groq Console → API Keys (no card needed). Use a model such as openai/gpt-oss-20b.",
+        "openrouter": "Free key: OpenRouter → Keys. Pick a model ending in :free, or use the default openrouter/free router."
+      },
       "testKey": "Test key",
       "testSuccess": "Key works — the provider responded.",
       "testRejected": "The provider rejected the request.",
@@ -2094,6 +2102,7 @@
     "title": "AI Agents",
     "description": "Your bring-your-own-key AI agent — set it up, then test it in the playground before it replies to customers in the inbox.",
     "tabPlayground": "Playground",
+    "tabTesting": "AI Testing",
     "tabSetup": "Setup",
     "tabUsage": "Usage",
     "playground": {
@@ -2109,6 +2118,29 @@
       "notConfigured": "No agent configured yet — finish Setup first.",
       "noReply": "Couldn't get a reply.",
       "unreachable": "Couldn't reach the agent."
+    },
+    "testing": {
+      "title": "AI Testing",
+      "subtitle": "— ask business questions and check the answers",
+      "reset": "Clear results",
+      "emptyTitle": "Ask a question to see what your agent knows.",
+      "emptyDesc": "Each question is tested on its own with your knowledge base. Open a source to see exactly what the agent used.",
+      "goToSetup": "Not set up yet? Go to Setup",
+      "samples": [
+        "What are your working hours?",
+        "What products or services do you offer?",
+        "What is your return policy?"
+      ],
+      "placeholder": "Ask a business question…",
+      "thinking": "Checking…",
+      "emptyAnswer": "No answer returned.",
+      "notConfigured": "No agent configured yet — finish Setup first.",
+      "noReply": "Couldn't get an answer.",
+      "unreachable": "Couldn't reach the agent.",
+      "statusCovered": "Answer found in knowledge base",
+      "statusNotCovered": "Not covered — agent would hand off",
+      "statusNoSources": "No knowledge used — check Setup",
+      "sources": "{count, plural, =1 {# source} other {# sources}}"
     },
     "usage": {
       "title": "Token usage",

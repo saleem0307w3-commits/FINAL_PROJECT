@@ -1,0 +1,7 @@
+flowchart LR
+    A[Customer message] --> B[Meta webhook]
+    B --> C[HMAC verify + idempotent insert]
+    C --> D[Resolve contact + conversation]
+    D --> E[Flows / Automations / AI / Public webhooks]
+    E --> F[Typing indicator + response]
+    F --> G[Status webhook + billing analytics]

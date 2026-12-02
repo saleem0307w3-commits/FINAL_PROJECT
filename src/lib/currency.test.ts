@@ -14,8 +14,15 @@ describe("formatCurrency", () => {
     expect(out).not.toContain(".00");
   });
 
-  it("defaults to USD when no currency is given", () => {
-    expect(formatCurrency(10)).toBe(formatCurrency(10, DEFAULT_CURRENCY));
+  it("defaults to PKR when no currency is given", () => {
+    expect(DEFAULT_CURRENCY).toBe("PKR");
+    expect(formatCurrency(10)).toBe(formatCurrency(10, "PKR"));
+  });
+
+  it("formats Pakistani Rupee amounts", () => {
+    const out = formatCurrency(1234, "PKR");
+    expect(out).toContain("PKR");
+    expect(out).toContain("1,234");
   });
 
   it("treats an empty-string currency as the default", () => {
@@ -57,6 +64,7 @@ describe("formatCurrencyShort", () => {
   it("uses the matching symbol for non-USD currencies", () => {
     expect(formatCurrencyShort(1_000, "EUR")).toBe("€1.0k");
     expect(formatCurrencyShort(1_000, "INR")).toBe("₹1.0k");
+    expect(formatCurrencyShort(1_000, "PKR")).toBe("₨1.0k");
   });
 
   it("falls back to the code prefix for unknown currencies (no throw)", () => {

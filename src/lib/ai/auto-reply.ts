@@ -217,6 +217,7 @@ export async function dispatchInboundToAiReply(
       contactId,
       text,
       aiGenerated: true,
+      skipTyping: true,
     })
   } catch (err) {
     console.error('[ai auto-reply] dispatch failed:', err)

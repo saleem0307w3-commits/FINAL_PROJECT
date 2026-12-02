@@ -13,6 +13,7 @@ import { isBusinessScopedUserId } from './wa-identity'
 
 const META_API_VERSION = 'v21.0'
 const META_API_BASE = `https://graph.facebook.com/${META_API_VERSION}`
+const TYPING_API_BASE = 'https://graph.facebook.com/v27.0'
 
 export interface MetaSendResult {
   messageId: string
@@ -985,7 +986,7 @@ export async function sendTypingIndicator(
   args: SendTypingIndicatorArgs
 ): Promise<void> {
   const { phoneNumberId, accessToken, messageId } = args
-  const url = `${META_API_BASE}/${phoneNumberId}/messages`
+  const url = `${TYPING_API_BASE}/${phoneNumberId}/messages`
   const response = await fetch(url, {
     method: 'POST',
     headers: {

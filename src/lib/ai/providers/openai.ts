@@ -10,6 +10,9 @@ import {
 
 const OPENAI_URL = 'https://api.openai.com/v1/chat/completions'
 
+export const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
+export const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
+
 interface OpenAiResponse {
   choices?: { message?: { content?: string } }[]
   usage?: {
@@ -19,17 +22,20 @@ interface OpenAiResponse {
   }
 }
 
-/**
- * Call OpenAI's Chat Completions endpoint with the caller's own key.
- * Returns the raw assistant text + token usage (handoff parsing happens
- * in `generateReply`).
- */
 export async function generateOpenAi(args: ProviderArgs): Promise<ProviderResult> {
+  return generateOpenAiCompatible(args, OPENAI_URL, 'OpenAI')
+}
+
+export async function generateOpenAiCompatible(
+  args: ProviderArgs,
+  url: string,
+  providerLabel: string,
+): Promise<ProviderResult> {
   const { apiKey, model, systemPrompt, messages, timeoutMs } = args
 
   let res: Response
   try {
-    res = await fetch(OPENAI_URL, {
+    res = await fetch(url, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -50,13 +56,13 @@ export async function generateOpenAi(args: ProviderArgs): Promise<ProviderResult
   }
 
   if (!res.ok) {
-    throw await providerHttpError('OpenAI', res)
+    throw await providerHttpError(providerLabel, res)
   }
 
   const data = (await res.json().catch(() => null)) as OpenAiResponse | null
   const text = data?.choices?.[0]?.message?.content
   if (!text || typeof text !== 'string' || !text.trim()) {
-    throw new AiError('OpenAI returned an empty response.', {
+    throw new AiError(`${providerLabel} returned an empty response.`, {
       code: 'empty_response',
     })
   }

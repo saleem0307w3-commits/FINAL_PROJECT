@@ -17,6 +17,7 @@ import {
   isRecipientNotAllowedError,
 } from '@/lib/whatsapp/phone-utils'
 import { resolveContactSendTarget } from '@/lib/whatsapp/wa-identity'
+import { showTypingBeforeSend } from '@/lib/whatsapp/typing-before-send'
 import { supabaseAdmin } from './admin-client'
 
 // ------------------------------------------------------------
@@ -78,6 +79,8 @@ interface SendTextEngineArgs {
    *  badges it as an AI reply. Only the auto-reply bot sets this;
    *  deterministic Flow/automation sends leave it false. */
   aiGenerated?: boolean
+  /** AI auto-reply already showed the indicator before the LLM call. */
+  skipTyping?: boolean
 }
 
 /**
@@ -123,6 +126,15 @@ export async function engineSendText(
   )
   const { phoneNumberId, accessToken, connectionId } =
     await loadAccountMetaCredentials(db, args.accountId, conversationConnectionId)
+
+  if (!args.skipTyping) {
+    await showTypingBeforeSend({
+      db,
+      conversationId: args.conversationId,
+      phoneNumberId,
+      accessToken,
+    })
+  }
 
   const attempt = async (phone: string): Promise<string> => {
     const r = await sendTextMessage({
@@ -235,6 +247,13 @@ export async function engineSendMedia(
   )
   const { phoneNumberId, accessToken, connectionId } =
     await loadAccountMetaCredentials(db, args.accountId, conversationConnectionId)
+
+  await showTypingBeforeSend({
+    db,
+    conversationId: args.conversationId,
+    phoneNumberId,
+    accessToken,
+  })
 
   const attempt = async (phone: string): Promise<string> => {
     const r = await sendMediaMessage({
@@ -389,6 +408,13 @@ async function sendInteractiveViaMeta(
   )
   const { phoneNumberId, accessToken, connectionId } =
     await loadAccountMetaCredentials(db, input.accountId, conversationConnectionId)
+
+  await showTypingBeforeSend({
+    db,
+    conversationId: input.conversationId,
+    phoneNumberId,
+    accessToken,
+  })
 
   const attempt = async (phone: string): Promise<string> => {
     if (input.kind === 'buttons') {

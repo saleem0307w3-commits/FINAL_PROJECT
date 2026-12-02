@@ -31,7 +31,10 @@ export const metadata: Metadata = {
     follow: false,
   },
   icons: {
-    icon: [{ url: "/icon" }],
+    icon: [
+      { url: "/wacrm-logo.svg", type: "image/svg+xml" },
+      { url: "/icon", type: "image/png" },
+    ],
   },
   formatDetection: {
     email: false,

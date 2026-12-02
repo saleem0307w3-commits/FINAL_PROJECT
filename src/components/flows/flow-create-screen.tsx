@@ -11,6 +11,7 @@ import {
   Loader2,
   MessageSquare,
   Plus,
+  ShoppingBag,
   Sparkles,
   UserPlus,
   Workflow,
@@ -25,7 +26,7 @@ interface TemplateSummary {
   slug: string;
   name: string;
   description: string;
-  icon: "MessageSquare" | "HelpCircle" | "UserPlus";
+  icon: "MessageSquare" | "HelpCircle" | "UserPlus" | "ShoppingBag";
   trigger_type: string;
   node_count: number;
 }
@@ -34,6 +35,7 @@ const TEMPLATE_ICONS = {
   MessageSquare,
   HelpCircle,
   UserPlus,
+  ShoppingBag,
 } as const;
 
 export function FlowCreateScreen() {

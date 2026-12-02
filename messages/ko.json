@@ -15,7 +15,7 @@
     "createAccount": "계정 만들기"
   },
   "Sidebar": {
-    "title": "WhatsApp용 CRM 템플릿",
+    "title": "CRM for WhatsApp",
     "primaryNav": "기본 메뉴",
     "dashboard": "대시보드",
     "inbox": "인박스",
@@ -1791,6 +1791,7 @@
       "security": "로그인 & 보안",
       "appearance": "화면 설정",
       "whatsapp": "WhatsApp",
+      "payments": "결제",
       "templates": "템플릿",
       "quick-replies": "빠른 답장",
       "fields": "필드 & 태그",
@@ -1944,7 +1945,7 @@
     },
     "aiConfig": {
       "title": "에이전트 설정",
-      "description": "직접 발급받은 OpenAI 또는 Anthropic 키를 사용하세요. wacrm은 회원님의 키로 공급자에 직접 요청하므로 좌석당 AI 비용이 없고 데이터도 온전히 회원님의 것입니다. 인박스의 AI 답장 초안, 자동 응답 봇, 플레이그라운드에 사용됩니다.",
+      "description": "OpenAI, Anthropic, Google AI Studio, Groq 또는 OpenRouter에서 직접 발급받은 키를 사용하세요. wacrm은 회원님의 키로 공급자에 직접 요청하므로 좌석당 AI 비용이 없고 데이터도 온전히 회원님의 것입니다. AI 초안, 자동 응답, 플레이그라운드, AI 테스트에 사용됩니다.",
       "adminOnlyConfig": "관리자와 소유자만 AI 설정을 변경할 수 있습니다.",
       "loadFailed": "AI 설정을 불러오지 못했습니다",
       "providerAndKey": "공급자 & 키",
@@ -1952,6 +1953,13 @@
       "provider": "공급자",
       "model": "모델",
       "apiKey": "API 키",
+      "providerHints": {
+        "openai": "OpenAI 대시보드 → API keys에서 키를 발급받으세요.",
+        "anthropic": "Anthropic 콘솔 → API keys에서 키를 발급받으세요.",
+        "google": "무료 키: Google AI Studio → Get API key. 기본 모델 gemini-3.5-flash-lite는 무료 티어입니다.",
+        "groq": "무료 키: Groq Console → API Keys (카드 불필요). openai/gpt-oss-20b 같은 모델을 사용하세요.",
+        "openrouter": "무료 키: OpenRouter → Keys. :free로 끝나는 모델을 선택하거나 기본 openrouter/free 라우터를 사용하세요."
+      },
       "testKey": "키 테스트",
       "testSuccess": "키가 정상 작동합니다 — 공급자가 응답했습니다.",
       "testRejected": "공급자가 요청을 거부했습니다.",
@@ -2094,6 +2102,7 @@
     "title": "AI 에이전트",
     "description": "직접 키를 가져오는 AI 에이전트입니다 — 설정을 마친 뒤, 받은 편지함에서 고객에게 답하기 전에 플레이그라운드에서 테스트해 보세요.",
     "tabPlayground": "플레이그라운드",
+    "tabTesting": "AI 테스트",
     "tabSetup": "설정",
     "tabUsage": "사용량",
     "playground": {
@@ -2109,6 +2118,29 @@
       "notConfigured": "아직 에이전트가 설정되지 않았습니다 — 먼저 설정을 완료하세요.",
       "noReply": "답변을 받을 수 없습니다.",
       "unreachable": "에이전트에 연결할 수 없습니다."
+    },
+    "testing": {
+      "title": "AI 테스트",
+      "subtitle": "— 비즈니스 질문을 하고 답변을 확인하세요",
+      "reset": "결과 지우기",
+      "emptyTitle": "질문을 입력해 에이전트가 아는 내용을 확인하세요.",
+      "emptyDesc": "각 질문은 지식베이스로 따로 테스트됩니다. 출처를 열어 에이전트가 무엇을 사용했는지 확인하세요.",
+      "goToSetup": "아직 설정하지 않았나요? 설정으로 이동",
+      "samples": [
+        "영업시간이 어떻게 되나요?",
+        "어떤 제품이나 서비스를 제공하나요?",
+        "반품 정책이 어떻게 되나요?"
+      ],
+      "placeholder": "비즈니스 질문을 입력하세요…",
+      "thinking": "확인 중…",
+      "emptyAnswer": "반환된 답변이 없습니다.",
+      "notConfigured": "아직 에이전트가 설정되지 않았습니다 — 먼저 설정을 완료하세요.",
+      "noReply": "답변을 받을 수 없습니다.",
+      "unreachable": "에이전트에 연결할 수 없습니다.",
+      "statusCovered": "지식베이스에서 답변을 찾았습니다",
+      "statusNotCovered": "내용 없음 — 에이전트가 사람에게 인계합니다",
+      "statusNoSources": "사용된 지식 없음 — 설정을 확인하세요",
+      "sources": "출처 {count}개"
     },
     "usage": {
       "title": "토큰 사용량",

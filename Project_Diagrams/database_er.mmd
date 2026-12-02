@@ -1,0 +1,10 @@
+erDiagram
+    ACCOUNTS ||--o{ CONTACTS : has
+    ACCOUNTS ||--o{ WHATSAPP_CONFIG : owns
+    CONTACTS ||--o{ CONVERSATIONS : has
+    WHATSAPP_CONFIG ||--o{ CONVERSATIONS : routes
+    CONVERSATIONS ||--o{ MESSAGES : contains
+    PIPELINES ||--o{ PIPELINE_STAGES : has
+    PIPELINE_STAGES ||--o{ DEALS : contains
+    CONTACTS ||--o{ DEALS : linked_to
+    BROADCASTS ||--o{ BROADCAST_RECIPIENTS : has

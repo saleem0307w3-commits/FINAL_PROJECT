@@ -41,11 +41,17 @@ const HANDOFF_QUEUE = '__queue__';
 const PROVIDER_LABEL: Record<AiProvider, string> = {
   openai: 'OpenAI',
   anthropic: 'Anthropic (Claude)',
+  google: 'Google AI Studio (Gemini — free)',
+  groq: 'Groq (free)',
+  openrouter: 'OpenRouter (free models)',
 };
 
 const KEY_PLACEHOLDER: Record<AiProvider, string> = {
   openai: 'sk-...',
   anthropic: 'sk-ant-...',
+  google: 'AIza...',
+  groq: 'gsk_...',
+  openrouter: 'sk-or-...',
 };
 
 export function AiConfig() {
@@ -131,6 +137,9 @@ export function AiConfig() {
     const isDefaultModel =
       model === AI_PROVIDER_DEFAULT_MODEL.openai ||
       model === AI_PROVIDER_DEFAULT_MODEL.anthropic ||
+      model === AI_PROVIDER_DEFAULT_MODEL.google ||
+      model === AI_PROVIDER_DEFAULT_MODEL.groq ||
+      model === AI_PROVIDER_DEFAULT_MODEL.openrouter ||
       model.trim() === '';
     if (isDefaultModel) setModel(AI_PROVIDER_DEFAULT_MODEL[next]);
   };
@@ -281,6 +290,11 @@ export function AiConfig() {
                     <SelectItem value="anthropic">
                       {PROVIDER_LABEL.anthropic}
                     </SelectItem>
+                    <SelectItem value="google">{PROVIDER_LABEL.google}</SelectItem>
+                    <SelectItem value="groq">{PROVIDER_LABEL.groq}</SelectItem>
+                    <SelectItem value="openrouter">
+                      {PROVIDER_LABEL.openrouter}
+                    </SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -345,6 +359,9 @@ export function AiConfig() {
                   {t('testKey')}
                 </Button>
               </div>
+              <p className="text-xs text-muted-foreground">
+                {t(`providerHints.${provider}`)}
+              </p>
             </div>
 
             <div className="space-y-2">

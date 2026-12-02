@@ -225,6 +225,9 @@ describe('dispatchInboundToAiReply — typing indicator (#527)', () => {
     const llmOrder = h.generateReply.mock.invocationCallOrder[0]
     expect(typingOrder).toBeLessThan(llmOrder)
     expect(h.engineSendText).toHaveBeenCalledTimes(1)
+    expect(h.engineSendText).toHaveBeenCalledWith(
+      expect.objectContaining({ skipTyping: true }),
+    )
   })
 
   it('still sends the reply when the indicator request fails', async () => {

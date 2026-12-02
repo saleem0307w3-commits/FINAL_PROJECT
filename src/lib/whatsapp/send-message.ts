@@ -51,6 +51,7 @@ import {
   templateBodyParams,
   templateContentText,
 } from '@/lib/whatsapp/template-body';
+import { showTypingBeforeSend } from '@/lib/whatsapp/typing-before-send';
 
 export const MEDIA_KINDS = ['image', 'video', 'document', 'audio'] as const;
 export const VALID_MESSAGE_TYPES = [
@@ -297,6 +298,13 @@ export async function sendMessageToConversation(
     }
     throw err;
   }
+
+  await showTypingBeforeSend({
+    db,
+    conversationId,
+    phoneNumberId: connection.phone_number_id,
+    accessToken,
+  });
 
   // Bind a legacy/unbound conversation to the number that is about to
   // send. Best-effort; the message insert below carries the id anyway.

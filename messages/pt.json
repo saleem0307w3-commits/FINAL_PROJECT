@@ -15,7 +15,7 @@
     "createAccount": "Criar conta"
   },
   "Sidebar": {
-    "title": "Modelo de CRM para WhatsApp",
+    "title": "CRM for WhatsApp",
     "primaryNav": "Principal",
     "dashboard": "Painel",
     "inbox": "Caixa de entrada",
@@ -1791,6 +1791,7 @@
       "security": "Login e segurança",
       "appearance": "Aparência",
       "whatsapp": "WhatsApp",
+      "payments": "Pagamentos",
       "templates": "Modelos",
       "quick-replies": "Respostas rápidas",
       "fields": "Campos e tags",
@@ -1944,7 +1945,7 @@
     },
     "aiConfig": {
       "title": "Configuração do agente",
-      "description": "Use sua própria chave da OpenAI ou da Anthropic. O wacrm chama o provedor diretamente com a sua chave — sem taxas de IA por usuário, e seus dados continuam seus. Isso alimenta as respostas redigidas por IA na caixa de entrada, o bot de resposta automática e o Playground.",
+      "description": "Use sua própria chave da OpenAI, Anthropic, Google AI Studio, Groq ou OpenRouter. O wacrm chama o provedor diretamente com a sua chave — sem taxas de IA por usuário, e seus dados continuam seus. Isso alimenta rascunhos com IA, respostas automáticas, o Playground e o Teste de IA.",
       "adminOnlyConfig": "Somente administradores e proprietários podem alterar a configuração de IA.",
       "loadFailed": "Falha ao carregar a configuração de IA",
       "providerAndKey": "Provedor e chave",
@@ -1952,6 +1953,13 @@
       "provider": "Provedor",
       "model": "Modelo",
       "apiKey": "Chave de API",
+      "providerHints": {
+        "openai": "Obtenha uma chave no painel da OpenAI → API keys.",
+        "anthropic": "Obtenha uma chave no console da Anthropic → API keys.",
+        "google": "Chave gratuita: Google AI Studio → Get API key. O modelo padrão gemini-3.5-flash-lite tem plano gratuito.",
+        "groq": "Chave gratuita: Groq Console → API Keys (sem cartão). Use um modelo como openai/gpt-oss-20b.",
+        "openrouter": "Chave gratuita: OpenRouter → Keys. Escolha um modelo que termina em :free ou use o roteador padrão openrouter/free."
+      },
       "testKey": "Testar chave",
       "testSuccess": "A chave funciona — o provedor respondeu.",
       "testRejected": "O provedor rejeitou a solicitação.",
@@ -2094,6 +2102,7 @@
     "title": "Agentes de IA",
     "description": "Seu agente de IA com chave própria — configure-o e teste no playground antes que ele responda aos clientes na caixa de entrada.",
     "tabPlayground": "Playground",
+    "tabTesting": "Teste de IA",
     "tabSetup": "Configuração",
     "tabUsage": "Uso",
     "playground": {
@@ -2109,6 +2118,29 @@
       "notConfigured": "Nenhum agente configurado ainda — conclua a Configuração primeiro.",
       "noReply": "Não foi possível obter uma resposta.",
       "unreachable": "Não foi possível conectar ao agente."
+    },
+    "testing": {
+      "title": "Teste de IA",
+      "subtitle": "— faça perguntas de negócio e confira as respostas",
+      "reset": "Limpar resultados",
+      "emptyTitle": "Faça uma pergunta para ver o que seu agente sabe.",
+      "emptyDesc": "Cada pergunta é testada separadamente com sua base de conhecimento. Abra uma fonte para ver exatamente o que o agente usou.",
+      "goToSetup": "Ainda não configurou? Vá para Configuração",
+      "samples": [
+        "Qual é o seu horário de atendimento?",
+        "Quais produtos ou serviços você oferece?",
+        "Qual é a sua política de devolução?"
+      ],
+      "placeholder": "Faça uma pergunta de negócio…",
+      "thinking": "Verificando…",
+      "emptyAnswer": "Nenhuma resposta retornada.",
+      "notConfigured": "Nenhum agente configurado ainda — conclua a Configuração primeiro.",
+      "noReply": "Não foi possível obter uma resposta.",
+      "unreachable": "Não foi possível conectar ao agente.",
+      "statusCovered": "Resposta encontrada na base de conhecimento",
+      "statusNotCovered": "Não coberto — o agente transferiria para um humano",
+      "statusNoSources": "Nenhum conhecimento usado — verifique a Configuração",
+      "sources": "{count, plural, =1 {# fonte} other {# fontes}}"
     },
     "usage": {
       "title": "Uso de tokens",

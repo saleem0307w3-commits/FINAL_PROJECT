@@ -22,6 +22,7 @@ import {
   resolveTemplateRow,
   templateContentText,
 } from '@/lib/whatsapp/template-body'
+import { showTypingBeforeSend } from '@/lib/whatsapp/typing-before-send'
 import { supabaseAdmin } from './admin-client'
 
 // ------------------------------------------------------------
@@ -158,6 +159,13 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
     input.accountId,
     conversationConnectionId,
   )
+
+  await showTypingBeforeSend({
+    db,
+    conversationId: input.conversationId,
+    phoneNumberId: connection.phone_number_id,
+    accessToken,
+  })
 
   // Local template row — read for the body we persist below, not for
   // the Meta payload (the wire shape is deliberately unchanged here).

@@ -85,7 +85,7 @@ export async function POST(request: Request) {
     })
 
     const { text, handoff } = await generateReply({ config, systemPrompt, messages })
-    return NextResponse.json({ reply: text, handoff })
+    return NextResponse.json({ reply: text, handoff, sources: knowledge })
   } catch (err) {
     if (err instanceof AiError) {
       return NextResponse.json(
